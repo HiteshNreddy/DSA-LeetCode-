@@ -1,18 +1,11 @@
 class Solution:
-    def dailyTemperatures(self, temperatures: List[int]) -> List[int]:
-
-        n = len(temperatures)
-        result = [0] * n
+    def dailyTemperatures(self, temperatures: list[int]) -> list[int]:
+        answer = [0]* len(temperatures)
         stack = []
 
-        for i in range(n):
-
-            while stack and temperatures[i] > temperatures[stack[-1]]:
-
-                prev = stack.pop()
-
-                result[prev] = i - prev
-
-            stack.append(i)
-
-        return result
+        for temp in range(len(temperatures)):
+            while stack and temperatures[temp]>temperatures[stack[-1]]:
+                popped = stack.pop()
+                answer[popped]= temp - popped
+            stack.append(temp)
+        return answer
