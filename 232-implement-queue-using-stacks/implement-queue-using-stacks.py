@@ -16,8 +16,7 @@ class MyQueue:
         
 
     def pop(self) -> int:
-        x=self.st1[-1]
-        self.st1.pop()
+        x=self.st1.pop()
         return x
 
         
@@ -27,7 +26,7 @@ class MyQueue:
         
 
     def empty(self) -> bool:
-        return len(self.st1)==0
+        return not self.st1
 
 
 # Your MyQueue object will be instantiated and called as such:
